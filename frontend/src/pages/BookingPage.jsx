@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+const APPOINTMENT_STORAGE_KEY = 'medcare-appointments'
+
 const initialForm = {
   patientName: '',
   patientEmail: '',
@@ -8,10 +10,21 @@ const initialForm = {
   timeSlot: '',
 }
 
+function saveAppointmentToStorage(appointment) {
+  const existingAppointments = JSON.parse(localStorage.getItem(APPOINTMENT_STORAGE_KEY) || '[]')
+  const updatedAppointments = [appointment, ...existingAppointments].slice(0, 6)
+  localStorage.setItem(APPOINTMENT_STORAGE_KEY, JSON.stringify(updatedAppointments))
+
+  window.dispatchEvent(new CustomEvent('medcare-appointment-booked', {
+    detail: updatedAppointments,
+  }))
+}
+
 function BookingPage() {
   const [formData, setFormData] = useState(initialForm)
   const [doctors, setDoctors] = useState([])
   const [loading, setLoading] = useState(true)
+  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [submittedAppointment, setSubmittedAppointment] = useState(null)
 
@@ -42,13 +55,20 @@ function BookingPage() {
     event.preventDefault()
     setError('')
 
+    if (!formData.patientName.trim() || !formData.patientEmail.trim() || !formData.doctorId || !formData.date || !formData.timeSlot) {
+      setError('Please complete all fields before confirming your booking.')
+      return
+    }
+
+    setSubmitting(true)
+
     try {
       const patientResponse = await fetch('http://localhost:5000/api/v1/patients', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.patientName,
-          email: formData.patientEmail,
+          name: formData.patientName.trim(),
+          email: formData.patientEmail.trim(),
         }),
       })
       const patient = await patientResponse.json()
@@ -71,9 +91,22 @@ function BookingPage() {
         throw new Error(appointment.message || 'Unable to create appointment.')
       }
 
-      setSubmittedAppointment(appointment)
+      const selectedDoctor = doctors.find((doctor) => doctor._id === formData.doctorId)
+      const bookingRecord = {
+        ...appointment,
+        patientName: formData.patientName.trim(),
+        doctorName: selectedDoctor ? selectedDoctor.name : 'Selected doctor',
+        date: formData.date,
+        timeSlot: formData.timeSlot,
+        status: appointment.status || 'pending',
+      }
+
+      setSubmittedAppointment(bookingRecord)
+      saveAppointmentToStorage(bookingRecord)
     } catch (requestError) {
       setError(requestError.message)
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -108,14 +141,20 @@ function BookingPage() {
             <option value="02:00 PM">02:00 PM</option>
             <option value="04:30 PM">04:30 PM</option>
           </select>
-          <button className="primary-button" type="submit">Confirm booking</button>
+          <button className="primary-button" type="submit" disabled={loading || submitting || doctors.length === 0}>
+            {submitting ? 'Confirming...' : 'Confirm booking'}
+          </button>
           {error && <p className="error-message">{error}</p>}
         </form>
 
         <aside className="booking-preview">
           <p className="eyebrow">Booking preview</p>
-          <h2>{formData.patientName ? `Hello, ${formData.patientName}.` : 'Your appointment starts here.'}</h2>
-          <p>{submittedAppointment ? `Appointment request received for ${formData.patientName}.` : 'Complete the form to see your booking details.'}</p>
+          <h2>{formData.patientName ? `Hello, ${formData.patientName.trim()}.` : 'Your appointment starts here.'}</h2>
+          <p>
+            {submittedAppointment
+              ? `Appointment confirmed for ${submittedAppointment.patientName} with ${submittedAppointment.doctorName} on ${submittedAppointment.date} at ${submittedAppointment.timeSlot}.`
+              : 'Complete the form to see your booking details.'}
+          </p>
         </aside>
       </section>
     </div>
