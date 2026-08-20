@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  --ink: #173b3f;
+  --muted: #607477;
+  --paper: #f4f7f3;
+  --white: #ffffff;
+  --line: #dce6df;
+  --teal: #0c7773;
+  --teal-dark: #075956;
+  --yellow: #f4c95d;
+  --green: #dff3e7;
+  --orange: #fff0d7;
+  --red: #fce1e0;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+a { color: inherit; }
+.site-header { align-items: center; display: flex; justify-content: space-between; margin: 0 auto; max-width: 1180px; padding: 24px 32px; }
+.brand { align-items: center; display: flex; font-family: 'Manrope', sans-serif; font-size: 1.25rem; font-weight: 800; gap: 10px; text-decoration: none; }
+.brand-mark { align-items: center; background: var(--yellow); border-radius: 50%; display: inline-flex; font-size: 1.3rem; height: 30px; justify-content: center; width: 30px; }
+nav { align-items: center; display: flex; gap: 28px; }
+nav a { color: var(--muted); font-size: .95rem; text-decoration: none; }
+nav a.active, nav a:hover { color: var(--teal-dark); }
+.nav-cta, .primary-button { background: var(--teal); border: 0; border-radius: 4px; color: white; cursor: pointer; display: inline-block; font: inherit; font-weight: 700; padding: 13px 18px; text-decoration: none; }
+.nav-cta:hover, .primary-button:hover { background: var(--teal-dark); color: white; }
+.page-shell { margin: 0 auto; max-width: 1180px; padding: 35px 32px 80px; }
+.content-page { animation: appear .45s ease both; }
+.hero-section { align-items: flex-end; background: var(--teal-dark); color: white; display: flex; justify-content: space-between; min-height: 410px; padding: 64px; }
+.hero-section h1, .page-intro h1 { font-family: 'Manrope', sans-serif; font-size: clamp(2.6rem, 5vw, 5rem); letter-spacing: -.07em; line-height: .98; margin: 14px 0 20px; max-width: 700px; }
+.hero-copy { color: #d0e7e2; margin-bottom: 30px; max-width: 470px; }
+.eyebrow { color: var(--teal); font-size: .75rem; font-weight: 700; letter-spacing: .13em; margin: 0 0 10px; text-transform: uppercase; }
+.hero-section .eyebrow { color: var(--yellow); }
+.hero-stat { border-left: 1px solid #7db1a8; display: flex; flex-direction: column; font-size: .85rem; gap: 4px; padding-left: 24px; }
+.stat-number { font-family: 'Manrope', sans-serif; font-size: 2.5rem; font-weight: 800; }
+.section-block { padding-top: 68px; }
+.section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 24px; }
+h2, h3 { font-family: 'Manrope', sans-serif; margin: 0; }
+.section-heading h2 { font-size: 2rem; }
+.text-link { color: var(--teal); font-weight: 700; text-decoration: none; }
+.appointment-grid, .doctor-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+.appointment-card, .doctor-card { background: var(--white); border: 1px solid var(--line); padding: 24px; }
+.appointment-card { border-top: 4px solid var(--teal); }
+.appointment-card.pending { border-top-color: #e5a63b; }
+.appointment-card.cancelled { border-top-color: #c85a58; }
+.appointment-card__topline { align-items: center; display: flex; justify-content: space-between; }
+.appointment-label { color: var(--muted); font-size: .75rem; text-transform: uppercase; }
+.status-badge { border-radius: 20px; font-size: .75rem; font-weight: 700; padding: 5px 9px; }
+.confirmed .status-badge { background: var(--green); color: #27784c; }
+.pending .status-badge { background: var(--orange); color: #9b6417; }
+.cancelled .status-badge { background: var(--red); color: #a43e3c; }
+.appointment-card h3 { font-size: 1.3rem; margin-top: 34px; }
+.patient-name, .doctor-card p { color: var(--muted); }
+.appointment-details { border-top: 1px solid var(--line); display: flex; font-size: .82rem; justify-content: space-between; margin-top: 24px; padding-top: 15px; }
+.page-intro { padding: 45px 0 48px; }
+.page-intro h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); margin-top: 0; }
+.page-intro > p:last-child { color: var(--muted); max-width: 500px; }
+.doctor-grid { grid-template-columns: repeat(4, 1fr); }
+.doctor-card { min-height: 300px; }
+.doctor-avatar { align-items: center; background: var(--yellow); border-radius: 50%; display: flex; font-family: 'Manrope', sans-serif; font-size: 1.5rem; font-weight: 800; height: 60px; justify-content: center; margin-bottom: 28px; width: 60px; }
+.doctor-card h2 { font-size: 1.35rem; margin-bottom: 8px; }
+.doctor-card .secondary-button { border-bottom: 1px solid var(--teal); color: var(--teal); display: inline-block; font-size: .85rem; font-weight: 700; margin-top: 28px; padding-bottom: 4px; text-decoration: none; }
+.booking-layout { display: grid; gap: 50px; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); }
+.booking-form { background: var(--white); border: 1px solid var(--line); display: grid; gap: 9px; padding: 32px; }
+.booking-form label { font-size: .85rem; font-weight: 700; margin-top: 10px; }
+.booking-form input, .booking-form select { background: #fbfcfa; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); font: inherit; padding: 12px; width: 100%; }
+.booking-form .primary-button { margin-top: 18px; }
+.booking-preview { align-self: start; border-left: 4px solid var(--yellow); padding: 24px; }
+.booking-preview h2 { font-size: 2rem; line-height: 1.1; margin: 10px 0 16px; }
+.booking-preview p:last-child { color: var(--muted); }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .site-header { align-items: flex-start; padding: 20px; }
+  nav { flex-wrap: wrap; gap: 14px; justify-content: flex-end; }
+  .page-shell { padding: 20px 20px 50px; }
+  .hero-section { align-items: flex-start; flex-direction: column; gap: 40px; min-height: 500px; padding: 36px 28px; }
+  .hero-stat { padding-left: 0; border-left: 0; }
+  .appointment-grid, .doctor-grid, .booking-layout { grid-template-columns: 1fr; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+}
